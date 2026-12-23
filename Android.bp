@@ -91,27 +91,11 @@ android_app_import {
 	owner: "xiaomi",
 	apk: "proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk",
 	overrides: ["Aperture", "Camera", "Camera2", "Flash", "GoogleCameraGo"],
-	certificate: "platform",
+	presigned: true,
+	preprocessed: true,
 	dex_preopt: {
 		enabled: false,
 	},
 	privileged: true,
 }
 
-
-cc_prebuilt_library_shared {
-	name: "libhidltransport-xiaomi",
-	stem: "libhidltransport",
-	owner: "xiaomi",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["proprietary/system/lib64/libhidltransport.so"],
-			shared_libs: ["libhidlbase", "libc++", "libc", "libm", "libdl"],
-		},
-	},
-	compile_multilib: "64",
-	prefer: true,
-}
