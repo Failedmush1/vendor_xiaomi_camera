@@ -6,7 +6,14 @@ LOCAL_PATH := $(call my-dir)
 
 ifneq ($(filter renoir,$(TARGET_DEVICE)),)
 
-CAMERA_LIBRARIES := libcamera_algoup_jni.xiaomi.so libcamera_mianode_jni.xiaomi.so
+CAMERA_LIBRARIES := \
+    libcamera_algoup_jni.xiaomi.so \
+    libcamera_mianode_jni.xiaomi.so \
+    libgui-xiaomi.so \
+    libgui_shim_miuicamera.so \
+    libmicampostproc_client.so \
+    vendor.xiaomi.hardware.campostproc@1.0.so \
+    libhidltransport.so
 
 CAMERA_SYMLINKS := $(addprefix $(TARGET_OUT_APPS_PRIVILEGED)/MiuiCamera/lib/arm64/,$(notdir $(CAMERA_LIBRARIES)))
 $(CAMERA_SYMLINKS): $(LOCAL_INSTALLED_MODULE)

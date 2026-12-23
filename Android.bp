@@ -98,3 +98,20 @@ android_app_import {
 	privileged: true,
 }
 
+
+cc_prebuilt_library_shared {
+	name: "libhidltransport-xiaomi",
+	stem: "libhidltransport",
+	owner: "xiaomi",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/system/lib64/libhidltransport.so"],
+			shared_libs: ["libhidlbase", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	prefer: true,
+}
