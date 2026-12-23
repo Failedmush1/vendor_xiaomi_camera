@@ -1,0 +1,8 @@
+# Allow camera priv-apps (including priv_app_36 on Android 16/17) to read required properties for video recording
+get_prop(priv_app, vendor_audio_prop)
+get_prop(priv_app, vendor_camera_prop)
+get_prop(priv_app, vendor_camera_sensor_prop)
+get_prop(priv_app, qemu_hw_prop)
+
+get_prop(platform_app_all, vendor_audio_prop)
+get_prop(platform_app_all, qemu_hw_prop)
