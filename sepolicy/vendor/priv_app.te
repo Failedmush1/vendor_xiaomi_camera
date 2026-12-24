@@ -12,3 +12,6 @@ get_prop(priv_app_36, qemu_hw_prop)
 allow { priv_app priv_app_36 } vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager find;
 binder_call(hal_camera_default, priv_app_36)
 binder_call(priv_app_36, hal_camera_default)
+
+get_prop(platform_app_36, vendor_audio_prop)
+get_prop(platform_app_all, vendor_audio_prop)
